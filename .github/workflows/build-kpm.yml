@@ -81,4 +81,4 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: kernelsu-kpm-${{ matrix.kmi }}
-        path: ./${{ matrix.kmi }}_kernelsu_kpm.ko
+        path: $OUT_DIR/${{ matrix.kmi }}_kernelsu_kpm.ko
