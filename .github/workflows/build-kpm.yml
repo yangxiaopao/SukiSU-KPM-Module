@@ -12,7 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         kmi:
-          - android14-6.1
+          - android12-5.10
+          - android16-6.12
     container:
       image: ghcr.io/ylarod/ddk-min:${{ matrix.kmi }}-20260828
       options: --privileged
