@@ -77,6 +77,22 @@ jobs:
         cp kernelsu.ko "$OUT_DIR/${KMI}_kernelsu_kpm.ko"
         ls -la "$OUT_DIR"
 
+    - name: Extract artifact from container
+      run: |
+        # 找最近一个运行过 build 的 container (已经 exited 也能 cp)
+        CID=$(docker ps -alq)
+        echo "Container: $CID"
+
+        # 读 container 内 $WS 变量 (可能已 exit, 走 inspect)
+        WS_PATH=$(docker inspect "$CID" --format='{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | grep '^WS=' | sed 's/^WS=//')
+        [ -z "$WS_PATH" ] && WS_PATH=/workspace
+        echo "WS inside container: $WS_PATH"
+
+        mkdir -p out
+        # 直接 cp 产物
+        docker cp "$CID:$WS_PATH/out/${{ matrix.kmi }}_kernelsu_kpm.ko" "./out/${{ matrix.kmi }}_kernelsu_kpm.ko"
+        ls -la out/
+
     - name: Upload artifact
       uses: actions/upload-artifact@v7
       with:
