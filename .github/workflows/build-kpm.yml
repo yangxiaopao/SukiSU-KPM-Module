@@ -77,8 +77,10 @@ jobs:
         cp kernelsu.ko "$OUT_DIR/${KMI}_kernelsu_kpm.ko"
         ls -la "$OUT_DIR"
 
+        echo "===OUT DIR $OUT_DIR==="
+
     - name: Upload artifact
       uses: actions/upload-artifact@v7
       with:
         name: kernelsu-kpm-${{ matrix.kmi }}
-        path: ${{ github.workspace }}/out/${{ matrix.kmi }}_kernelsu_kpm.ko
+        path: out/${{ matrix.kmi }}_kernelsu_kpm.ko
